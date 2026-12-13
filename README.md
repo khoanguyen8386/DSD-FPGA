@@ -34,4 +34,4 @@ Projects are being organized and published progressively (**RTL + Testbenches + 
 
 ## Author
 
-* **Lương Khúc Khoa Nguyên** (`ITITIU24039`) — School of Electrical Engineering, International University (VNU-HCM)
+* **Lương Khúc Khoa Nguyên** (`ITITIU24039`) — School of Computer Science & Engineering, International University (VNU-HCM)
