@@ -1,82 +1,37 @@
+# DSD-FPGA — Digital System Design & FPGA Processor Portfolio
 
-# Digital System Design Laboratory - Lab 1: Basic Combination Logic Circuits
-This is technically my first time designing my own custom silicon chip (if you count wiring logic gates from scratch on an FPGA, which I absolutely do!).
-This repository contains the Verilog HDL source code for 7 combinational logic circuit experiments, fully implemented and validated on physical hardware. 
-* **Hardware:** Terasic DE2-115 FPGA Kit (Intel Cyclone IV E).
-* **Source Code:** You can explore or download the Quartus project files and Verilog modules inside their respective experiment folders.
+Hands-on RTL design, verification, and FPGA implementation projects for **Digital System Design (`EE091IU`)**, progressing from basic combinational logic gates up to **Single-Cycle, Multi-Cycle, and 5-Stage Pipelined MIPS & RISC-V (`RV32I`) processors** on FPGA.
+
+* **Target FPGA Board:** Terasic **DE2-115** (`Intel Cyclone IV E — EP4CE115F29C7`, 50 MHz)
+* **HDLs & Verification:** Verilog-2005, VHDL-2008, Self-Checking Testbenches, Python Golden Models
+* **EDA Toolchain:** Intel Quartus Prime Lite 20.1.1, Icarus Verilog (`iverilog` / `vvp`), ModelSim-Intel FPGA, GTKWave
 
 ---
 
-## Hardware Implementations & Demonstrations
+## Project Roadmap & Progress
 
-Below are the real-world operational results after successfully programming the Verilog RTL onto the DE2-115 board.
+Projects are being organized and published progressively (**RTL + Testbenches + Quartus Prime DE2-115 projects first**, followed by physical DE2-115 hardware verification photos).
 
-### Experiment 1: Basic Logic Gates
+| Lab | Topic | Key Modules & Features | Status |
+| :---: | :--- | :--- | :---: |
+| **01** | [**Basic Combinational Logic Circuits**](Lab01_Combinational_Logic/README.md) | Logic gates, Half/Full Adder, 4-bit Ripple Carry Adder, 2:1 / 4:1 / 16:1 MUX | ✅ **Published** *(RTL + Quartus + Board GIFs)* |
+| **02** | **Arithmetic, Sequential Logic & VHDL-2008** | 4-bit ALU, Shift Register, Stopwatch `00–59`, Knight-Rider/LFSR, VHDL BCD Counter | ⏳ *Upcoming* |
+| **03** | **Gate-Level Digital Design** | 53 structural Verilog circuits (`A1–G4`) & 58 self-checking testbenches | ⏳ *Upcoming* |
+| **04** | **32-bit MIPS CPU Building Blocks** | PC, IMEM, Register File, 32-bit ALU, DMEM, Fetch & R-Type Datapath | ⏳ *Upcoming* |
+| **05** | **Single-Cycle MIPS Processor** | Base RV/MIPS core + `bne`/`ori` + Bonus ISA (`andi`, `slti`, `lui`, `jal`, `jr`, MMIO) | ⏳ *Upcoming* |
+| **06** | **Multi-Cycle MIPS Processor** | Shared ALU/Memory 12-state → 15-state Moore FSM (`bne` + `ori`) | ⏳ *Upcoming* |
+| **07** | **5-Stage Pipelined MIPS Processor** | Forwarding, Load-Use & Branch Stalls, Early ID Branch, 9/9 Fault Injection | ⏳ *Upcoming* |
+| **08** | **5-Stage Pipelined RISC-V (`RV32I`) Processor** | Full RV32I pipeline + `bne`/`jalr`, 200 Random Tests, 18/18 Mutants Killed | ⏳ *Upcoming* |
 
-![all_gate](assets/all_gate.gif)
+---
 
-* The circuit utilizes onboard SW switches for inputs and LEDG indicators to display the logic outputs.
-* **Logic Gate LED Mapping**
-The two input variables (`a` and `b`) are controlled by physical switches `SW[1]` and `SW[2]`. The outputs of the combinational logic circuits are mapped positionally to the green LEDs (`LEDG`) as follows:
-* **LEDG[5]:** AND Gate (`SW[1] & SW[2]`)
-* **LEDG[4]:** OR Gate (`SW[1] | SW[2]`)
-* **LEDG[3]:** NOT Gate (`~SW[1]`)
-* **LEDG[2]:** NAND Gate (`~(SW[1] & SW[2])`)
-* **LEDG[1]:** NOR Gate (`~(SW[1] | SW[2])`)
-* **LEDG[0]:** XOR Gate (`SW[1] ^ SW[2]`)
+## Repository Conventions
 
-### Experiment 2: Half Adder Circuit
+* **Tracked:** Synthesisable RTL (`.v`, `.vhd`), testbenches (`tb_*.v`), assembly/hex memory files (`.asm`, `.s`, `.dat`, `.hex`), and clean Quartus Prime project files (`.qpf`, `.qsf`, `.sdc`).
+* **Ignored (`.gitignore`):** Build outputs and simulation temporaries (`db/`, `incremental_db/`, `output_files/`, `*.sof`, `*.vcd`, `*.vvp`, `*.qws`, `*.rpt`).
 
-![half_adder](assets/half_adder.gif)
+---
 
-* The circuit implements a basic 1-bit Half Adder.
-* **Logic & I/O Mapping**
-The two input bits (`A` and `B`) are controlled by physical switches. The outputs are mapped to the LEDs as follows:
-* **Sum (S):** XOR Gate logic (`A ^ B`)
-* **Carry (Cout):** AND Gate logic (`A & B`)
+## Author
 
-### Experiment 3: Full Adder Circuit
-
-![full_adder](full_adder.gif)
-
-* The circuit implements a 1-bit Full Adder with a carry-in input.
-* **Logic & I/O Mapping**
-The three input bits (`A`, `B`, and `Cin`) are controlled by switches. The outputs are mapped to the LEDs:
-* **Sum (S):** `A ^ B ^ Cin`
-* **Carry (Cout):** `(A & B) | (B & Cin) | (A & Cin)`
-
-### Experiment 4: 4-Bit Ripple Carry Adder
-
-![ripple_carry_adder](ripple_carry_adder.gif)
-
-* The circuit implements a 4-bit Ripple Carry Adder by cascading four 1-bit Full Adders in a structural model.
-* **Logic & I/O Mapping**
-* **Inputs:** Two 4-bit numbers (`A[3:0]` and `B[3:0]`) and an initial carry-in (`Cin`), controlled by switches.
-* **Outputs:** A 4-bit sum (`S[3:0]`) and a final carry-out (`Cout`), mapped to the LEDs.
-
-### Experiment 5: 2:1 Multiplexer Circuit
-
-![mux_2to1](mux2to1.gif)
-
-* The circuit implements a standard 2-to-1 Multiplexer.
-* **Logic & I/O Mapping**
-* **Inputs:** Two data lines (`i0`, `i1`) and one select line (`sel`).
-* **Output (y):** Routes `i0` to the output if `sel = 0`, and `i1` if `sel = 1`.
-
-### Experiment 6: 4:1 Multiplexer Circuit
-
-![mux_4to1](mux4to1.gif)
-
-* The circuit implements a 4-to-1 Multiplexer.
-* **Logic & I/O Mapping**
-* **Inputs:** Four data lines (`i0` to `i3`) and a 2-bit select line (`s[1:0]`).
-* **Output (y):** Routes one of the four data inputs to the output based on the binary value of the select switches.
-
-### Experiment 7: 16:1 Multiplexer Circuit
-
-![mux_16to1_demo](mux16to1.gif)
-
-* This 16:1 multiplexer is built using a structural model assembled from five instances of the 4:1 MUX modules.
-* **Logic & I/O Mapping**
-* **Inputs:** Sixteen data lines (`D[15:0]`) and a 4-bit select line (`S[3:0]`).
-* **Output (Y):** Routes one of the 16 inputs to the single output based on the select lines.
+* **Lương Khúc Khoa Nguyên** (`ITITIU24039`) — School of Electrical Engineering, International University (VNU-HCM)

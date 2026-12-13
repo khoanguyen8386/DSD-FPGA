@@ -1,11 +1,14 @@
+# Quartus Prime / Intel FPGA build artifacts
 db/
 incremental_db/
-
+output_files/
+greybox_tmp/
+hc_output/
+simulation/
+modelsim/
 *.qws
-
 *.bak
 *.qdf
-
 *.rpt
 *.smsg
 *.summary
@@ -16,10 +19,30 @@ incremental_db/
 *.cdf
 *.dpf
 *.kpt
+*.sld
+*.sof
+*.pof
+*.rbf
 
-simulation/
-modelsim/
+# Simulation & temporary artifacts (Icarus Verilog, ModelSim, Verilator, Vivado)
+*.vcd
+*.vvp
+*.out
+*.wlf
+*.vstf
+transcript
+work/
+vsim.wlf
+obj_dir/
+__pycache__/
+*.pyc
+*.log
+*.warn
+*.jou
+*.str
+.Xil/
 
-output_files/*
-
-!output_files/*.sof
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
