@@ -1,0 +1,148 @@
+name: RTL Simulation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  rtl-verification:
+    name: Verify RTL & Testbenches (Icarus Verilog + GHDL)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install EDA simulation tools (Icarus Verilog, GHDL)
+        run: |
+          sudo apt-get update -qq
+          PKGS="iverilog ghdl"
+          if [ -d "Lab08_Pipelined_RISCV" ]; then
+            PKGS="$PKGS binutils-riscv64-unknown-elf"
+          fi
+          sudo apt-get install -y -qq $PKGS
+          iverilog -V | head -n 1
+          ghdl --version | head -n 1
+
+      - name: Lab 01 — Combinational Logic MUX Testbenches
+        if: hashFiles('Lab01_Combinational_Logic/DSD_lab1_ex5/tb_mux21.v') != ''
+        run: |
+          set -e
+          mkdir -p /tmp/l1_sim
+          iverilog -o /tmp/l1_sim/ex5.vvp Lab01_Combinational_Logic/DSD_lab1_ex5/mux21_design.v Lab01_Combinational_Logic/DSD_lab1_ex5/tb_mux21.v
+          vvp -n /tmp/l1_sim/ex5.vvp
+          iverilog -o /tmp/l1_sim/ex6.vvp Lab01_Combinational_Logic/DSD_lab1_ex6/mux41_design.v Lab01_Combinational_Logic/DSD_lab1_ex6/tb_mux41.v
+          vvp -n /tmp/l1_sim/ex6.vvp
+          iverilog -o /tmp/l1_sim/ex7.vvp Lab01_Combinational_Logic/DSD_lab1_ex7/mux16to1_design.v Lab01_Combinational_Logic/DSD_lab1_ex7/tb_mux16to1.v
+          vvp -n /tmp/l1_sim/ex7.vvp
+          echo "PASS: Lab 01 MUX testbenches (ex5, ex6, ex7)"
+
+      - name: Lab 02 — Mixed Verilog-2012 & VHDL-2008 Verification
+        if: hashFiles('Lab02_Arithmetic_Sequential_VHDL/rtl/tb_lab2.v') != ''
+        run: |
+          set -e
+          cd Lab02_Arithmetic_Sequential_VHDL/rtl
+          iverilog -g2012 -s tb_lab2 -o /tmp/tb_lab2.vvp \
+            lab2_ex1.v lab2_ex2.v lab2_ex3.v lab2_ex4.v lab2_ex5.v tb_lab2.v
+          vvp -n /tmp/tb_lab2.vvp | tee /tmp/lab2_verilog.log
+          grep -qi "PASS" /tmp/lab2_verilog.log
+          ! grep -qi "FAIL" /tmp/lab2_verilog.log
+
+          mkdir -p /tmp/l2_vhdl
+          cd /tmp/l2_vhdl
+          ghdl -a --std=08 "$GITHUB_WORKSPACE/Lab02_Arithmetic_Sequential_VHDL/rtl/bcd_counter_vhd.vhd" \
+                           "$GITHUB_WORKSPACE/Lab02_Arithmetic_Sequential_VHDL/rtl/tb_bcd_vhd.vhd"
+          ghdl -e --std=08 tb
+          ghdl -r --std=08 tb 2>&1 | tee /tmp/lab2_vhdl.log
+          grep -q "0 errors -> PASS" /tmp/lab2_vhdl.log
+          echo "PASS: Lab 02 Verilog + VHDL-2008"
+
+      - name: Lab 03 — 53 Gate-Level Circuits (58 Testbenches)
+        if: hashFiles('Lab03_Gate_Level_Design/run.sh') != ''
+        run: |
+          set -e
+          cd Lab03_Gate_Level_Design
+          sed -i 's/\r$//' run.sh
+          sh run.sh all | tee /tmp/lab3.log
+          PASS_CNT=$(grep -c "PASS" /tmp/lab3.log || true)
+          echo "Lab 03 PASS lines: $PASS_CNT"
+          test "$PASS_CNT" -ge 58
+          ! grep -E "FAIL|ERROR" /tmp/lab3.log
+
+      - name: Lab 04 — 32-Bit MIPS CPU Building Blocks (12 Testbenches)
+        if: hashFiles('Lab04_CPU_Building_Blocks/sim/run_all.sh') != ''
+        run: |
+          set -e
+          cd Lab04_CPU_Building_Blocks
+          sed -i 's/\r$//' sim/run_all.sh
+          sh sim/run_all.sh | tee /tmp/lab4.log
+          PASS_CNT=$(grep -c "PASS" /tmp/lab4.log || true)
+          echo "Lab 04 PASS lines: $PASS_CNT"
+          test "$PASS_CNT" -ge 12
+          ! grep -E "FAIL|COMPILE ERROR" /tmp/lab4.log
+
+      - name: Lab 05 — Single-Cycle MIPS (Base + Exp6 + Bonus ISA/MMIO)
+        if: hashFiles('Lab05_SingleCycle_MIPS/sim/run_all.sh') != ''
+        run: |
+          set -e
+          cd Lab05_SingleCycle_MIPS
+          sed -i 's/\r$//' sim/run_all.sh
+          sh sim/run_all.sh | tee /tmp/lab5.log
+          ! grep -E "FAIL|COMPILE ERROR|Timeout" /tmp/lab5.log
+          if [ -f "bonus/tb_bonus.v" ]; then
+            cd bonus
+            iverilog -g2005 -o /tmp/tb_bonus.vvp \
+              ../rtl/adder.v ../rtl/alu.v ../rtl/dmem.v ../rtl/flopr.v ../rtl/imem.v \
+              ../rtl/mux2.v ../rtl/regfile.v ../rtl/signext.v ../rtl/sl2.v \
+              ../board/lab8_board.v aludec.v maindec.v controller.v datapath.v mips.v \
+              lab8_bonus_top.v tb_bonus.v
+            vvp -n /tmp/tb_bonus.vvp | tee /tmp/lab5_bonus.log
+            grep -qi "PASS" /tmp/lab5_bonus.log
+            ! grep -qi "FAIL" /tmp/lab5_bonus.log
+          fi
+
+      - name: Lab 06 — Multi-Cycle MIPS (Base 12-State + Exp12 15-State FSM)
+        if: hashFiles('Lab06_MultiCycle_MIPS/run_lab.sh') != ''
+        run: |
+          set -e
+          cd Lab06_MultiCycle_MIPS
+          mkdir -p sim
+          sed -i 's/\r$//' run_lab.sh
+          sh run_lab.sh all | tee /tmp/lab6.log
+          ! grep -E "FAIL|ERROR" /tmp/lab6.log
+          if [ -f "exp12/tb_exp12.v" ]; then
+            cd exp12
+            iverilog -g2005 -o /tmp/tb_exp12.vvp \
+              ../src/alu.v ../src/flopenr.v ../src/flopr.v ../src/mux2.v ../src/mux3.v ../src/mux4.v ../src/sl2.v \
+              ../fpga/mem_dbg.v ../fpga/regfile_dbg.v \
+              aludec_exp12.v immext_exp12.v maindec_exp12.v datapath_dbg_exp12.v mips_dbg_exp12.v tb_exp12.v
+            vvp -n /tmp/tb_exp12.vvp | tee /tmp/lab6_exp12.log
+            grep -qi "PASS" /tmp/lab6_exp12.log
+            ! grep -qi "FAIL" /tmp/lab6_exp12.log
+          fi
+
+      - name: Lab 07 — 5-Stage Pipelined MIPS + Hazard Unit + Board Wrapper
+        if: hashFiles('Lab07_Pipelined_MIPS/run_lab.sh') != ''
+        run: |
+          set -e
+          cd Lab07_Pipelined_MIPS
+          mkdir -p sim
+          sed -i 's/\r$//' run_lab.sh
+          bash run_lab.sh 11 | tee /tmp/lab7_11.log
+          grep -q "PASS tb_hazard" /tmp/lab7_11.log
+          grep -q "Simulation succeeded" /tmp/lab7_11.log
+          ! grep -E "FAIL|ERROR" /tmp/lab7_11.log
+          bash run_lab.sh 13 | tee /tmp/lab7_13.log
+          grep -q "PASS tb_cpu_board" /tmp/lab7_13.log
+
+      - name: Lab 08 — 5-Stage Pipelined RISC-V RV32I (26-Test Regression)
+        if: hashFiles('Lab08_Pipelined_RISCV/run_all.sh') != ''
+        run: |
+          set -e
+          cd Lab08_Pipelined_RISCV
+          sed -i 's/\r$//' run_all.sh tools/asm.sh
+          sh run_all.sh | tee /tmp/lab8.log
+          grep -q "26 PASS, 0 FAIL" /tmp/lab8.log

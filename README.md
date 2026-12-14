@@ -1,9 +1,11 @@
 # DSD-FPGA — Digital System Design & FPGA Processor Portfolio
 
+[![RTL Simulation CI](https://github.com/khoanguyen8386/DSD-FPGA/actions/workflows/ci-sim.yml/badge.svg)](https://github.com/khoanguyen8386/DSD-FPGA/actions/workflows/ci-sim.yml)
 ![Verilog-2005](https://img.shields.io/badge/HDL-Verilog--2005%20%7C%20VHDL--2008-0F172A?style=flat-square)
 ![Target FPGA](https://img.shields.io/badge/FPGA-Terasic%20DE2--115%20(EP4CE115F29C7)-1D4ED8?style=flat-square)
 ![EDA Tools](https://img.shields.io/badge/EDA-Quartus%20Prime%2020.1%20%7C%20ModelSim%20%7C%20Icarus%20Verilog-0891B2?style=flat-square)
 ![Progress](https://img.shields.io/badge/Progress-4%20%2F%208%20Labs%20Published-10B981?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)
 
 Hands-on RTL design, self-checking verification, and FPGA implementation portfolio for **Digital System Design (`EE091IU`)**, progressing from combinational & gate-level circuits up to **Single-Cycle, Multi-Cycle, and 5-Stage Pipelined MIPS & RISC-V (`RV32I`) processors** on FPGA.
 
@@ -45,6 +47,16 @@ Projects are published progressively (**RTL + Self-Checking Testbenches + Quartu
 
 * **Tracked:** Synthesisable RTL (`.v`, `.vhd`), self-checking testbenches (`tb_*.v`, `tb_*.vhd`), assembly/hex memory files (`.asm`, `.s`, `.dat`, `.hex`), and clean Quartus Prime project files (`.qpf`, `.qsf`, `.sdc`).
 * **Ignored (`.gitignore`):** Build outputs and simulation temporaries (`db/`, `incremental_db/`, `output_files/`, `*.sof`, `*.vcd`, `*.vvp`, `*.qws`, `*.rpt`).
+
+---
+
+## Standards, Automated Verification & References
+
+* **Automated Cloud Verification:** Every push to `main` triggers [`.github/workflows/ci-sim.yml`](.github/workflows/ci-sim.yml) on GitHub-hosted Linux runners (`iverilog` + `ghdl`), independently re-compiling and checking all published testbenches.
+* **Architecture & ISA References:**
+  * D. M. Harris & S. L. Harris, *Digital Design and Computer Architecture* (MIPS & RISC-V Editions)
+  * *The RISC-V Instruction Set Manual — Volume I: Unprivileged ISA (`RV32I`)*
+  * *Terasic DE2-115 User Manual* & *Intel Cyclone IV Device Handbook (`EP4CE115F29C7`)*
 
 ---
 
