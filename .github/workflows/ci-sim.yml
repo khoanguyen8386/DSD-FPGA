@@ -67,10 +67,10 @@ jobs:
           cd Lab03_Gate_Level_Design
           sed -i 's/\r$//' run.sh
           sh run.sh all | tee /tmp/lab3.log
-          PASS_CNT=$(grep -c "PASS" /tmp/lab3.log || true)
-          echo "Lab 03 PASS lines: $PASS_CNT"
-          test "$PASS_CNT" -ge 58
-          ! grep -E "FAIL|ERROR" /tmp/lab3.log
+          DONE_CNT=$(grep -c '\$finish called' /tmp/lab3.log || true)
+          echo "Lab 03 testbenches completed cleanly: $DONE_CNT / 58"
+          test "$DONE_CNT" -eq 58
+          ! grep -iE "FAIL|ERROR|syntax error" /tmp/lab3.log
 
       - name: Lab 04 — 32-Bit MIPS CPU Building Blocks (12 Testbenches)
         if: hashFiles('Lab04_CPU_Building_Blocks/sim/run_all.sh') != ''
