@@ -3,7 +3,7 @@
 ![Verilog-2005](https://img.shields.io/badge/HDL-Verilog--2005%20%7C%20VHDL--2008-0F172A?style=flat-square)
 ![Target FPGA](https://img.shields.io/badge/FPGA-Terasic%20DE2--115%20(EP4CE115F29C7)-1D4ED8?style=flat-square)
 ![EDA Tools](https://img.shields.io/badge/EDA-Quartus%20Prime%2020.1%20%7C%20ModelSim%20%7C%20Icarus%20Verilog-0891B2?style=flat-square)
-![Progress](https://img.shields.io/badge/Progress-3%20%2F%208%20Labs%20Published-10B981?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-4%20%2F%208%20Labs%20Published-10B981?style=flat-square)
 
 Hands-on RTL design, self-checking verification, and FPGA implementation portfolio for **Digital System Design (`EE091IU`)**, progressing from combinational & gate-level circuits up to **Single-Cycle, Multi-Cycle, and 5-Stage Pipelined MIPS & RISC-V (`RV32I`) processors** on FPGA.
 
@@ -13,7 +13,7 @@ Hands-on RTL design, self-checking verification, and FPGA implementation portfol
 
 ---
 
-## Project Roadmap & Progress (`3 / 8` Published)
+## Project Roadmap & Progress (`4 / 8` Published)
 
 Projects are published progressively (**RTL + Self-Checking Testbenches + Quartus Prime DE2-115 projects first**, followed by physical DE2-115 hardware verification photos).
 
@@ -22,7 +22,7 @@ Projects are published progressively (**RTL + Self-Checking Testbenches + Quartu
 | **01** | [**Basic Combinational Logic Circuits**](Lab01_Combinational_Logic/README.md) | Logic gates, Half/Full Adder, 4-bit Ripple Carry Adder, 2:1 / 4:1 / 16:1 MUX (`7` DE2-115 projects + real board GIFs) | ✅ **Published** |
 | **02** | [**Arithmetic, Sequential Logic & VHDL-2008**](Lab02_Arithmetic_Sequential_VHDL/README.md) | 4-bit ALU (`2,048/2,048` vectors), Latch vs. FF, `MM:SS` Stopwatch, Knight-Rider/LFSR (period `255`), Mixed Verilog/VHDL-2008 (`6/6` Quartus builds, up to `191.06 MHz`) | ✅ **Published** *(Kit photos pending)* |
 | **03** | [**Gate-Level Digital Design**](Lab03_Gate_Level_Design/README.md) | `53` pure gate-level Verilog circuits (`A1–G2`: 4-bit CLA, Array Multiplier, 4-bit ALU, Master-Slave DFF, `74194`, Moore/Mealy FSM, Accumulator) • **`58/58` TBs PASS** • `12` waveforms & logs | ✅ **Published** *(Complete)* |
-| **04** | **32-bit MIPS CPU Building Blocks** | PC, IMEM, Register File, 32-bit ALU, DMEM, Fetch & R-Type Datapath (`12/12` TBs + DE2-115 Quartus) | ⏳ *Upcoming* |
+| **04** | [**32-bit MIPS CPU Building Blocks**](Lab04_CPU_Building_Blocks/README.md) | `13` RTL modules (PC, IMEM, RF, 32-bit ALU, DMEM, Fetch & R-Type Datapath) + `10` DE2-115 wrappers • **`12/12` TBs PASS** • Quartus `115 LEs`, **`214.22 MHz`** (`TNS = 0 ns`) | ✅ **Published** *(Kit photos pending)* |
 | **05** | **Single-Cycle MIPS Processor** | Base MIPS core + `bne`/`ori` + Bonus ISA (`andi`, `slti`, `lui`, `jal`, `jr`, MMIO) | ⏳ *Upcoming* |
 | **06** | **Multi-Cycle MIPS Processor** | Shared ALU/Memory `12-state` → `15-state` Moore FSM (`bne` + `ori`) & mutation testing | ⏳ *Upcoming* |
 | **07** | **5-Stage Pipelined MIPS Processor** | Forwarding, Load-Use & Branch Stalls, Early ID Branch, `9/9` Fault Injection | ⏳ *Upcoming* |
@@ -30,14 +30,14 @@ Projects are published progressively (**RTL + Self-Checking Testbenches + Quartu
 
 ---
 
-## Verified Highlights So Far (Labs 01 – 03)
+## Verified Highlights So Far (Labs 01 – 04)
 
-| Metric / Milestone | Lab 01 | Lab 02 | Lab 03 |
-| :--- | :--- | :--- | :--- |
-| **Design Style** | Dataflow & Structural Verilog | Synchronous RTL + Mixed **VHDL-2008** | Pure Gate-Level Primitives (`A1–G2`) |
-| **Simulation Verification** | MUX testbenches (`tb_mux21/41/16to1`) | ModelSim `0 errors` (`2,048` ALU vectors, LFSR `255`) | **`58 / 58` testbenches PASS** (`0 errors`) |
-| **Quartus 20.1 (DE2-115)** | `7 / 7` projects synthesized | `6 / 6` revisions (`141–219 LEs`, **`191.06 MHz`** max) | Simulation-only gate-level verification |
-| **Evidence Included** | `7` real DE2-115 hardware GIFs | `7` GTKWave, Flow Summary, RTL & Pin Planner screenshots | `12` GTKWave & Terminal PASS screenshots |
+| Metric / Milestone | Lab 01 | Lab 02 | Lab 03 | Lab 04 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Design Style** | Dataflow & Structural Verilog | Synchronous RTL + Mixed **VHDL-2008** | Pure Gate-Level Primitives (`A1–G2`) | Modular 32-bit MIPS Datapath (`13` RTL + `10` wrappers) |
+| **Simulation Verification** | MUX testbenches (`tb_mux21/41/16to1`) | ModelSim `0 errors` (`2,048` ALU vectors, LFSR `255`) | **`58 / 58` testbenches PASS** (`0 errors`) | **`12 / 12` testbenches PASS** (`1,004` adder + `512` mux + `10` board TBs) |
+| **Quartus 20.1 (DE2-115)** | `7 / 7` projects synthesized | `6 / 6` revisions (`141–219 LEs`, **`191.06 MHz`** max) | Simulation-only gate-level verification | `115 LEs` (< 1%), **`214.22 MHz`** Slow 85°C (`TNS = 0 ns`) |
+| **Evidence Included** | `7` real DE2-115 hardware GIFs | `7` GTKWave, Flow Summary, RTL & Pin Planner screenshots | `12` GTKWave & Terminal PASS screenshots | `4` GTKWave waveforms + `lab4.qpf` / `DE2_115` pinouts |
 
 ---
 
