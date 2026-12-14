@@ -57,6 +57,32 @@ flowchart LR
 
 ---
 
+## Real Hardware Demonstrations on Terasic DE2-115 (`EP4CE115F29C7`)
+
+Verified directly on the physical Terasic DE2-115 FPGA board:
+
+### Experiment 1 — 32-Bit PC Register (`lab4_e1_top`)
+![Lab 4 Ex 1 DE2-115 Hardware](assets/kit_ex1_pc.jpg)
+*DE2-115 Board Demo: `HEX7..HEX0 = 0002E763` loaded from `SW[17:0]` (switch inputs mirrored on `LEDR`).*
+
+### Experiment 2 — 32-Bit Signed Adder (`lab4_e2_top`)
+![Lab 4 Ex 2 DE2-115 Hardware](assets/kit_ex2_adder.jpg)
+*DE2-115 Board Demo: `a = 0x24` (`HEX7-6`), `b = 0x39` (`HEX5-4`) → `y = a + b = 0x005D` (`HEX3-0 = 005D`).*
+
+### Experiment 3 — `PC = PC + 4` Incrementer (`lab4_e3_top` / `lab4.sof`)
+![Lab 4 Ex 3 DE2-115 Hardware](assets/kit_ex3_pc_inc.jpg)
+*DE2-115 Board Demo: `HEX7-4 = PC = 026C`, `HEX3-0 = PCPlus4 = 0270`, running in auto-step mode (`SW[17] = 1`) with `LEDG[0]` toggling each step.*
+
+### Experiments 4 & 5 — Instruction Memory & Fetch (`imem` / `fetch`)
+![Lab 4 Ex 4-5 DE2-115 Hardware](assets/kit_ex4_imem_fetch.jpg)
+*DE2-115 Board Demo: `HEX7..HEX0` displaying fetched 32-bit MIPS instruction `0x20090001` (`addi $t1, $0, 1`).*
+
+### Experiment 10 — Register File + 32-Bit ALU R-Type Datapath (`lab4_e10_top`)
+![Lab 4 Ex 10 DE2-115 Hardware](assets/kit_ex10_rtype_dp.jpg)
+*DE2-115 Board Demo: `HEX7-4 = R[rd][15:0] = 035E`, `HEX3-0 = ALU result = 0000`, with `LEDG[0] = 1` (`Zero` flag).*
+
+---
+
 ## Waveform Verification Evidence
 
 ![PC+4 Waveform](assets/wave_pc_inc.png)
