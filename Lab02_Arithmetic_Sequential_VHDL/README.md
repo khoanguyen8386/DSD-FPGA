@@ -40,6 +40,36 @@ All 6 revisions in [`quartus/lab2.qpf`](quartus/lab2.qpf) compiled cleanly for `
 
 ---
 
+## Real Hardware Demonstrations on Terasic DE2-115 (`EP4CE115F29C7`)
+
+All 6 compiled bitstreams (`lab2_ex1.sof` – `lab2_ex6.sof`) were programmed and verified directly on the physical Terasic DE2-115 FPGA board:
+
+### Experiment 1 — 7-Segment Hex Decoder & Student ID (`lab2_ex1`)
+![Lab 2 Ex 1 DE2-115 Hardware](assets/kit_ex1_hex7seg.jpg)
+*DE2-115 Board Demo: `HEX7..HEX4 = 4039` (`STUDENT_ID = 16'h4039`) and `HEX3..HEX0 = 4039` driven by `SW[15:0] = 0x4039` (switch bits mirrored on `LEDR`).*
+
+### Experiment 2 — 4-Bit ALU with Status Flags `{N, V, C, Z}` (`lab2_ex2`)
+![Lab 2 Ex 2 DE2-115 Hardware](assets/kit_ex2_alu4.jpg)
+*DE2-115 Board Demo: `A = 0x3` (`HEX6`), `B = 0x6` (`HEX4`), `op = 5` (`NOT A`, `HEX2`) → `Y = 0xC` (`~4'b0011 = 4'b1100`, `HEX0`), with Negative flag `LEDG[3] = 1` (`{N, V, C, Z} = 4'b1000`).*
+
+### Experiment 3 — Latch vs. Async/Sync Reset Flip-Flops & Load-Enable Register (`lab2_ex3`)
+![Lab 2 Ex 3 DE2-115 Hardware GIF](assets/kit_ex3_storage.gif)
+*Live DE2-115 Demo: Pressing `KEY[1]` (reset) immediately clears `dff_async` (`LEDR[1]`) while `dff_sync` (`LEDR[2]`) holds until the next manual clock press on `KEY[0]`; `d_latch` (`LEDR[0]`) tracks `SW[0]` transparently while `SW[1] = 1`.*
+
+### Experiment 4 — Single-Clock `MM:SS` Stopwatch in Verilog (`lab2_ex4`)
+![Lab 2 Ex 4 DE2-115 Hardware GIF](assets/kit_ex4_stopwatch_verilog.gif)
+*Live DE2-115 Demo: Synchronous `CLOCK_50` + `tick_gen` stopwatch (`HEX3..HEX0` counting `MM:SS`, `HEX7..HEX4 = 4039`, `LEDR[0] = run`, `LEDG[0]` second-tick blink, `SW[17]` ×100 fast verification mode).*
+
+### Experiment 5 — 18-LED Knight Rider & 8-Bit Fibonacci LFSR (`lab2_ex5`)
+![Lab 2 Ex 5 DE2-115 Hardware GIF](assets/kit_ex5_knight_rider_lfsr.gif)
+*Live DE2-115 Demo: Bidirectional single-LED Knight Rider sweeping `LEDR[17:0]` (speed selected via `SW[1:0]`) alongside the 255-state 8-bit LFSR (`HEX1..HEX0`) loaded from seed `0x39` (`HEX5..HEX4`).*
+
+### Experiment 6 — Mixed Verilog + VHDL-2008 `MM:SS` Stopwatch (`lab2_ex6`)
+![Lab 2 Ex 6 DE2-115 Hardware GIF](assets/kit_ex6_stopwatch_vhdl.gif)
+*Live DE2-115 Demo: Verilog top-level instantiating four cascaded **VHDL-2008** `bcd_counter_vhd` entities running identically on hardware (`141 LEs`, `HEX7..HEX4 = 4039`, `SW[17]` ×100 fast mode).*
+
+---
+
 ## Verification & Synthesis Screenshots
 
 ### Simulation Waveforms (GTKWave)
