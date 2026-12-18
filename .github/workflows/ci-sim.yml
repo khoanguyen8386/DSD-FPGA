@@ -95,9 +95,9 @@ jobs:
           if [ -f "bonus/tb_bonus.v" ]; then
             cd bonus
             iverilog -g2005 -o /tmp/tb_bonus.vvp \
-              ../rtl/adder.v ../rtl/alu.v ../rtl/dmem.v ../rtl/flopr.v ../rtl/imem.v \
+              ../rtl/adder.v ../rtl/alu.v ../rtl/dmem.v ../rtl/flopenr.v ../rtl/flopr.v ../rtl/imem.v \
               ../rtl/mux2.v ../rtl/regfile.v ../rtl/signext.v ../rtl/sl2.v \
-              ../board/lab8_board.v aludec.v maindec.v controller.v datapath.v mips.v \
+              ../exp6/immext.v ../board/lab8_board.v aludec.v maindec.v controller.v datapath.v mips.v \
               lab8_bonus_top.v tb_bonus.v
             vvp -n /tmp/tb_bonus.vvp | tee /tmp/lab5_bonus.log
             grep -qi "PASS" /tmp/lab5_bonus.log
